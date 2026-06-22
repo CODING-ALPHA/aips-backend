@@ -1,0 +1,16 @@
+services:
+  mongo:
+    image: mongo:7
+    container_name: aips-mongo
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: aips_admin
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_PASSWORD:-aips_dev_password}
+      MONGO_INITDB_DATABASE: aips
+    volumes:
+      - mongo_data:/data/db
+
+volumes:
+  mongo_data:
